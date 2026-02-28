@@ -26,15 +26,6 @@ router.route("/")
         } else {
 
             try {
-                /* placeholder 
-                
-                const dataSet = req.body;
-                //if anything needs to be randomized and/or appended
-                const finalData = {
-                    ...dataSet, [key]: value, //pending
-                };
-
-                */
                 const [results] = await connection.query(sql, req.body);
                 res.status(200).json(results);
 
