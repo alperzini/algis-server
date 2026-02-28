@@ -101,6 +101,12 @@ export const transactionSchema = z.object({
         .nonnegative()
         .optional()
         .default(0),
+
+    escalation_manager: z
+        .string()
+        .trim()
+        .optional()
+        .regex(/^\p{L}+(?:[ '-]\p{L}+)*$/u, "Invalid escalation manager name")
 });
 
 export function validateTransaction(data) {

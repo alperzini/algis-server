@@ -11,6 +11,8 @@ CREATE TABLE `transactions` (
   `amount` DECIMAL(15, 2) NOT NULL,
   `risk_band` ENUM('Low', 'Medium', 'High') NOT NULL,
   `recommended_action` ENUM('Allow', 'Block'),
+  `status` ENUM ('Allow', 'Auto-Block', 'Block', 'Review', 'Escalate'),
+  `escalation_manager` VARCHAR(100),
   `transaction_datetime` DATETIME(6) NOT NULL,
   `device` ENUM('Tablet', 'Desktop', 'Mobile') NOT NULL,
   `country` VARCHAR(100) NOT NULL,
