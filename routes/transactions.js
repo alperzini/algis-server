@@ -5,10 +5,10 @@ import { validateTransaction } from "../utils/dataValidation.js";
 
 const router = express.Router();
 
-// GET expenses
+// GET transactions
 router.route("/")
     .get(async (req, res) => {
-        const sql = "SELECT * FROM expenses";
+        const sql = "SELECT * FROM transactions";
         try {
             const [results] = await connection.query(sql);
             res.status(200).json(results);
@@ -19,7 +19,7 @@ router.route("/")
     })
 
     .post(async (req, res) => {
-        const sql = `INSERT INTO expenses SET ?`;
+        const sql = `INSERT INTO transactions SET ?`;
         const error = validateTransaction(req.body);
 
         if (error) {
@@ -41,7 +41,7 @@ router.route("/")
 router.route("/:id")
     .get(async (req, res) => {
         const expenseId = req.params.id;
-        const sql = `SELECT * FROM expenses WHERE expenses.id = ?`;
+        const sql = `SELECT * FROM transactions WHERE transactions.id = ?`;
         try {
             const [results] = await connection.query(sql, [expenseId]);
             if (results.length === 0) {
