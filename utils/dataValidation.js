@@ -25,14 +25,15 @@ export const transactionSchema = z.object({
     fraud_probability: z
         .number()
         .min(0, { message: "Fraud probability cannot be less than 0" })
-        .max(100, { message: "Fraud probability cannot be more than 100" })
+        .max(1, { message: "Fraud probability cannot be more than 1.0" })
         .refine((val) => Number.isInteger(val * 100), {
             message: "Fraud probability must have up to 2 decimal places",
         }),
 
     risk_band: z
         .string()
-        .transform((val) => capitalize(val.trim()))
+        .trim()
+        .transform((val) => capitalize(val))
         .refine((val) => ["Low", "Medium", "High"].includes(val), {
             message: "Risk band must be Low, Medium, or High",
         }),
@@ -44,11 +45,12 @@ export const transactionSchema = z.object({
 
     transaction_channel: z
         .string()
+        .trim()
         .transform((val) => {
-            const trimmed = val.trim();
-            if (trimmed.toUpperCase() === "POS") return "POS";
-            if (trimmed.toUpperCase() === "ATM") return "ATM";
-            return capitalize(trimmed);
+            const upper = val.toUpperCase();
+            if (upper === "POS") return "POS";
+            if (upper === "ATM") return "ATM";
+            return capitalize(val);
         })
         .refine(
             (val) => ["Online", "POS", "ATM"].includes(val),
@@ -57,8 +59,9 @@ export const transactionSchema = z.object({
 
     device: z
         .string()
-        .transform(val => capitalize(val.trim()))
-        .refine(val => ["Tablet", "Mobile", "Desktop"].includes(val), {
+        .trim()
+        .transform((val) => capitalize(val))
+        .refine((val) => ["Tablet", "Mobile", "Desktop"].includes(val), {
             message: "Device must be Tablet, Mobile, or Desktop",
         }),
 
@@ -74,17 +77,16 @@ export const transactionSchema = z.object({
             message: "Invalid country",
         }),
 
-    transaction_channel: z.enum(["Online", "POS", "ATM"]),
-
     currency: z
         .string()
         .trim()
-        .transform((val) => val.toUpperCase())
-        .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO currency code"),
+        .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO currency code")
+        .transform((val) => val.toUpperCase()),
 
     status: z
         .string()
-        .transform((val) => capitalize(val.trim()))
+        .trim()
+        .transform((val) => capitalize(val))
         .refine(
             (val) =>
                 ["Allow", "Block", "Review", "Escalate", "Auto-Block"].includes(
@@ -100,7 +102,6 @@ export const transactionSchema = z.object({
         .optional()
         .default(0),
 });
-
 
 export function validateTransaction(data) {
     return transactionSchema.parse(data);
