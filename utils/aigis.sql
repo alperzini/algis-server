@@ -4,7 +4,7 @@ CREATE DATABASE `aigis`;
 
 USE `aigis`;
 
-CREATE TABLE `expenses` (
+CREATE TABLE `transactions` (
   `id` CHAR(36) NOT NULL PRIMARY KEY DEFAULT(UUID()),
   `time` DECIMAL(10, 2) NOT NULL,
   `fraud_probability` DECIMAL(5, 2) NOT NULL,
