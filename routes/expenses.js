@@ -1,10 +1,11 @@
 import express from "express";
 import connection from "../utils/mysql.js";
 import { v4 as uuidv4 } from 'uuid';
-import { validateExpenses } from "../utils/warehouse-validation.js";
+import { validateTransaction } from "../utils/dataValidation.js";
 
 const router = express.Router();
 
+// GET expenses
 router.route("/")
     .get(async (req, res) => {
         const sql = "SELECT * FROM expenses";
@@ -19,7 +20,7 @@ router.route("/")
 
     .post(async (req, res) => {
         const sql = `INSERT INTO expenses SET ?`;
-        const error = validateExpenses(req.body)
+        const error = validateTransaction(req.body);
 
         if (error) {
             res.status(400).send("Data is incorrect");
@@ -36,7 +37,7 @@ router.route("/")
         };
     })
 
-
+// GET 1 expense
 router.route("/:id")
     .get(async (req, res) => {
         const expenseId = req.params.id;

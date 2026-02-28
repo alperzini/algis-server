@@ -4,7 +4,7 @@ import express from "express";
 import expenses from "./routes/expenses.js";
 
 
-const port = process.env.PORT;
+const port = process.env.PORT || 8080;
 const app = express();
 
 app.use(cors());
