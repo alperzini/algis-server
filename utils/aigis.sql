@@ -15,6 +15,7 @@ CREATE TABLE `warehouses` (
   `device` ENUM('Tablet', 'Desktop', 'Mobile') NOT NULL,
   `country` VARCHAR(100) NOT NULL,
   `transaction_channel` ENUM('Online', 'POS', 'ATM') NOT NULL,
+  `currency` CHAR(3) NOT NULL DEFAULT 'CAD',
   `flag_recurrence` INT DEFAULT 0,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
