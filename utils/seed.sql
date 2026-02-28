@@ -1,4 +1,4 @@
-INSERT INTO expenses (
+INSERT INTO transactions (
         id,
         time,
         fraud_probability,

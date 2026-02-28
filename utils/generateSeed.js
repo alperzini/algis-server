@@ -41,7 +41,7 @@ const outputFile = "./seed.sql";
 
 fs.createReadStream(csvFile)
   .pipe(csv())
-    .on("data", (row) => {
+  .on("data", (row) => {
     const sqlRow = `(UUID(),
         ${row.Time},
         ${row.fraud_probability_pct},
@@ -56,10 +56,10 @@ fs.createReadStream(csvFile)
         ${randomInt(0, 3)}
         )`;
     results.push(sqlRow);
-    })
+  })
   .on("end", () => {
     const sql =
-      `INSERT INTO expenses (
+      `INSERT INTO transactions (
         id,
         time,
         fraud_probability,

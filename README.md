@@ -34,32 +34,32 @@ Import the Seed Into MySQL:
 mysql -u root -p aigis < seed.sql
 
 Fifth Step:
-mySQL expenses table testing:
+mySQL transactions table testing:
 
 Show the first 10 rows:
-SELECT * FROM expenses LIMIT 10;
+SELECT * FROM transactions LIMIT 10;
 
 Show the last 10 rows:
-SELECT * FROM expenses ORDER BY id DESC LIMIT 10;
+SELECT * FROM transactions ORDER BY id DESC LIMIT 10;
 
 View data ordered by timestamp:
 SELECT * 
-FROM expenses
+FROM transactions
 ORDER BY transaction_datetime DESC
 LIMIT 20;
 
 Count how many rows imported:
-SELECT COUNT(*) FROM expenses;
+SELECT COUNT(*) FROM transactions;
 
 Check risk bands:
 SELECT risk_band, COUNT(*) 
-FROM expenses 
+FROM transactions 
 GROUP BY risk_band;
 
 Check recommended_action;
 SELECT recommended_action, COUNT(*) 
-FROM expenses 
+FROM transactions 
 GROUP BY recommended_action;
 
 Check your generated random fields;
-SELECT device, COUNT(*) FROM expenses GROUP BY device;
+SELECT device, COUNT(*) FROM transactions GROUP BY device;
