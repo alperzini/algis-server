@@ -36,7 +36,7 @@ function normalizeRisk(val) {
 }
 
 const results = [];
-const csvFile = "./credit_fraud_dashboard_last_6_months.csv";
+const csvFile = "./credit_fraud_dashboard.csv";
 const outputFile = "./seed.sql";
 
 fs.createReadStream(csvFile)

@@ -1,0 +1,21 @@
+Time,Amount,fraud_probability_pct,risk_band,recommended_action,transaction_datetime,device,country,transaction_channel,currency,flag_recurrence
+26833.0,99.99,100.0,High,Auto-Freeze,2025-10-10 08:04:21.656188,Mobile,Spain,POS,EUR,4
+20332.0,1.0,100.0,High,Auto-Freeze,2026-01-16 09:29:28.656188,Mobile,Netherlands,POS,EUR,1
+8451.0,1.0,98.0,High,Auto-Freeze,2025-11-27 17:10:18.656188,Mobile,Spain,Online,EUR,1
+110552.0,80.22,97.0,High,Auto-Freeze,2025-09-17 05:48:18.656188,Mobile,Netherlands,ATM,EUR,3
+123078.0,11.0,91.33,High,Auto-Freeze,2025-11-20 00:24:00.656188,Desktop,Sweden,Online,EUR,2
+37167.0,12.31,70.67,Medium,Human Review,2025-11-16 14:43:49.656188,Desktop,Belgium,Online,EUR,0
+91524.0,1.0,69.67,Medium,Human Review,2025-10-17 14:11:34.656188,Mobile,Italy,Online,EUR,0
+41743.0,802.52,63.0,Medium,Human Review,2025-09-07 09:12:03.656188,Mobile,Spain,ATM,EUR,0
+139107.0,22.47,60.67,Medium,Human Review,2025-12-28 02:17:35.656188,Mobile,Italy,POS,EUR,0
+125200.0,40.0,58.33,Medium,Human Review,2025-09-01 13:32:29.656188,Mobile,Germany,Online,EUR,0
+46868.0,38.72,0.33,Low,Allow,2025-11-20 08:22:52.656188,Mobile,Italy,Online,EUR,0
+69163.0,0.99,0.0,Low,Allow,2025-11-03 22:42:38.656188,Mobile,Italy,Online,EUR,0
+74524.0,1.0,0.0,Low,Allow,2025-11-02 17:50:19.656188,Tablet,Germany,Online,EUR,0
+147831.0,1.9,0.0,Low,Allow,2025-10-03 09:32:35.656188,Mobile,Italy,Online,EUR,0
+58362.0,12.99,0.0,Low,Allow,2025-09-11 09:58:06.656188,Mobile,Sweden,Online,EUR,0
+83607.0,3.87,0.0,Low,Allow,2025-09-10 07:34:05.656188,Mobile,France,Online,EUR,0
+69353.0,36.86,0.0,Low,Allow,2025-10-24 16:57:13.656188,Desktop,Portugal,POS,EUR,0
+65004.0,260.32,0.0,Low,Allow,2025-12-25 15:04:16.656188,Mobile,Austria,Online,EUR,0
+69735.0,10.59,0.0,Low,Allow,2026-02-16 20:55:45.656188,Tablet,Austria,POS,EUR,0
+67989.0,1.5,0.0,Low,Allow,2025-10-12 21:55:06.656188,Mobile,Italy,Online,EUR,0

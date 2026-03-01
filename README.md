@@ -63,3 +63,25 @@ GROUP BY recommended_action;
 
 Check your generated random fields;
 SELECT device, COUNT(*) FROM transactions GROUP BY device;
+
+
+
+// ADD STATUS COLUMN
+1.
+USE aigis;
+
+2.
+DESCRIBE transactions;
+You’ll see all the columns. Right now there is no status.
+
+
+3.
+ALTER TABLE transactions
+  ADD COLUMN status VARCHAR(50) NULL AFTER recommended_action,
+  ADD COLUMN notify VARCHAR(100) NULL AFTER status,
+  ADD COLUMN escalation_reason VARCHAR(255) NULL AFTER notify,
+  ADD COLUMN comment VARCHAR(255) NULL AFTER escalation_reason;
+
+  4.
+  DESCRIBE transactions;
+
